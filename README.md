@@ -24,3 +24,5 @@ A fictional soda you can shake, crack open and pack by the dozen. Concept projec
 </table>
 
 **Tools:** JavaScript, Three.js, WebGL, GSAP, Blender, Vite. I work with AI-assisted development.
+
+**Contact:** [LinkedIn](https://www.linkedin.com/in/daniel-navarro-8910b6346/)
