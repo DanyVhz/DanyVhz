@@ -6,7 +6,7 @@ export const GITHUB = 'https://github.com/DanyVhz';
 export const LINKEDIN = 'https://www.linkedin.com/in/daniel-navarro-8910b6346/';
 
 export const ui = {
-  titulo: ['Daniel Navarro. Webs que se pueden tocar', 'Daniel Navarro. Websites you can touch'],
+  titulo: ['Daniel Navarro. Webs que se pueden tocar', 'Daniel Navarro. Sites you can touch'],
   desc: ['Portfolio de Daniel Navarro: cuatro webs interactivas con 3D, movimiento y dirección de arte propia.', 'Portfolio of Daniel Navarro: four interactive websites with 3D, motion and their own art direction.'],
   saltar: ['Saltar al contenido', 'Skip to content'],
   proyectos: ['Proyectos', 'Projects'],
@@ -14,7 +14,7 @@ export const ui = {
   contacto: ['Contacto', 'Contact'],
   otro: ['English', 'Español'],
   // {objeto} deja el hueco donde cae cada pieza 3D
-  frase: ['Daniel Navarro {rotulo} hace webs {auriculares} que se pueden {lata} tocar {ramo}', 'Daniel Navarro {rotulo} makes websites {auriculares} that you {lata} can touch {ramo}'],
+  frase: ['Daniel Navarro {rotulo} hace webs {auriculares} que se pueden {lata} tocar {ramo}', 'Daniel Navarro {rotulo} makes sites {auriculares} that you can {lata} touch {ramo}'],
   pista: ['Cada objeto sale de un proyecto. Gíralos, abre los auriculares o mantén pulsada la lata.', 'Each object comes from a project. Turn them, open the headphones or press and hold the can.'],
   abrir: ['Abrir la web', 'Open the site'],
   caso: ['Cómo está hecha', 'How it was made'],
