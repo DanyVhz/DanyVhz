@@ -1,0 +1,20 @@
+{
+  "name": "portfolio-daniel-navarro",
+  "version": "1.0.0",
+  "description": "Portfolio de Daniel Navarro",
+  "scripts": {
+    "build": "node build.mjs",
+    "ver": "npm run build && npx esbuild --servedir=../docs --serve=8000"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true,
+  "type": "module"
+}

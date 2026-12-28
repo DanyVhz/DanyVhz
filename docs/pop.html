@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" class="sinjs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POP! Fizz. Cómo está hecha | Daniel Navarro</title>
+<meta name="description" content="Una marca de refresco inventada que se comporta como una lata agitada: acumula presión y la suelta. Mantén pulsada la lata y verás.">
+<meta name="theme-color" content="#daf525">
+<link rel="canonical" href="https://danyvhz.github.io/DanyVhz/pop.html">
+<link rel="alternate" hreflang="es" href="https://danyvhz.github.io/DanyVhz/pop.html">
+<link rel="alternate" hreflang="en" href="https://danyvhz.github.io/DanyVhz/en/pop.html">
+<link rel="alternate" hreflang="x-default" href="https://danyvhz.github.io/DanyVhz/pop.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://danyvhz.github.io/DanyVhz/pop.html">
+<meta property="og:title" content="POP! Fizz. Cómo está hecha | Daniel Navarro"><meta property="og:description" content="Una marca de refresco inventada que se comporta como una lata agitada: acumula presión y la suelta. Mantén pulsada la lata y verás.">
+<meta property="og:image" content="https://danyvhz.github.io/DanyVhz/img/casos/pop-portada.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icono.svg">
+<link rel="preload" href="./fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./estilo.css">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"POP! Fizz","url":"https://danyvhz.github.io/POP-Fizz/","description":"Una marca de refresco inventada que se comporta como una lata agitada: acumula presión y la suelta. Mantén pulsada la lata y verás.","author":{"@type":"Person","name":"Daniel Navarro","url":"https://danyvhz.github.io/DanyVhz/","sameAs":["https://github.com/DanyVhz","https://www.linkedin.com/in/daniel-navarro-8910b6346/"]}}</script>
+</head>
+<body class="caso" data-base="./">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="lienzo" aria-hidden="true"><canvas></canvas></div>
+<header class="cabecera"><nav aria-label="Principal">
+<a class="yo" href="./">Daniel Navarro</a>
+<a href="./#proyectos">Proyectos</a>
+<a href="./#sobre">Sobre mí</a>
+<a href="./#contacto">Contacto</a>
+<a class="idioma" lang="en" hreflang="en" href="en/pop.html">English</a>
+</nav></header>
+<main id="contenido">
+<article><header class="proyecto apertura pop" data-campo style="--campo:#daf525;--tinta:#000000;--acento:#000000;--sobre:#daf525">
+<h1>POP! Fizz</h1>
+<div class="pieza p-lata" data-obj="lata"><img src="./img/pieza-lata.webp" width="800" height="800" alt="Lata de POP! Fizz" draggable="false"></div>
+<div class="texto"><p class="corto">Una marca de refresco inventada que se comporta como una lata agitada: acumula presión y la suelta. Mantén pulsada la lata y verás.</p>
+<button class="gesto solojs" type="button" data-gesto="lata">Agitar y soltar</button>
+<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/POP-Fizz/">Abrir la web</a><a href="https://github.com/DanyVhz/POP-Fizz">Código</a></p></div>
+</header>
+<dl class="ficha"><div><dt>Tipo</dt><dd>Concepto</dd></div><div><dt>Hecho con</dt><dd>Three.js, GSAP, Lenis y Web Audio, sin framework</dd></div><div><dt>Idioma de la web</dt><dd>Inglés</dd></div><div><dt>Estado</dt><dd>Terminada. Falta una prueba con lector de pantalla</dd></div></dl>
+<figure class="ancha"><a href="https://danyvhz.github.io/POP-Fizz/"><img src="./img/casos/pop-portada.webp" width="1440" height="860" alt="Portada de POP! Fizz con la lata Acid Lime" loading="lazy"></a></figure>
+<section class="tramo"><div><h2>Un segundo de presión</h2><p>Todo sale del momento en que se abre una lata: tensión, chasquido y descarga. La página hace lo mismo. Las letras se aplastan mientras aprietas, el titular salta cuando sueltas y cada sabor empuja al anterior fuera de la pantalla.</p></div><figure><video src="./video/pop-recorrido.mp4" poster="./video/pop-recorrido.webp" width="720" height="450" aria-label="Recorrido por la web: apertura, sabores, cámara de presión y caja" muted loop playsinline controls preload="none"></video></figure></section>
+<section class="tramo"><div><h2>Una sola lata</h2><p>Apertura, portada, ficha y cámara de presión comparten la misma lata 3D. Cuerpo, tapa y anilla se generan por código, sin archivo de modelo. El primer plano del principio es otra cámara mirando esa lata, no un vídeo.</p></div><figure><img src="./img/casos/pop-camara.webp" width="1440" height="900" alt="La cámara de presión en el momento de soltar" loading="lazy"></figure></section>
+<section class="tramo"><div><h2>Cuatro sabores, cuatro paletas</h2><p>Lima, naranja, negro y rosa. Al cambiar de sabor cambia la página entera, y la elección te acompaña hasta la caja de doce.</p></div><figure><img src="./img/casos/pop-archivo.webp" width="1440" height="900" alt="Las cuatro latas en fila con Sour Tonic seleccionada" loading="lazy"></figure></section>
+<section class="tramo"><div><h2>Cuando el equipo no puede con el 3D</h2><p>La lata solo se vuelve a dibujar si cambia de posición. Si los fotogramas van lentos baja la resolución, y si sigue sin bastar la página pasa a 2D. En ese modo, el arranque a 1366 × 768 bajó de 3,8 MB a 0,7 MB de archivos locales.</p></div><figure><img src="./img/casos/pop-caja.webp" width="1440" height="780" alt="Caja de doce latas con los cuatro sabores" loading="lazy"></figure></section>
+</article>
+<a class="siguiente" href="bloom.html" style="--campo:#4e1026;--tinta:#f8e6df;--acento:#f8e6df;--sobre:#4e1026"><span>Siguiente proyecto</span><strong>BLOOM</strong></a>
+<section class="contacto" id="contacto"><h2>¿Quieres comentarme algo de un proyecto?</h2>
+<p class="correo"><a href="mailto:daniihz2812@gmail.com">daniihz2812<wbr>@gmail.com</a></p>
+<p class="redes"><button class="copiar solojs" type="button" data-copia="daniihz2812@gmail.com" data-hecho="Correo copiado">Copiar el correo</button><a href="https://github.com/DanyVhz">GitHub</a><a href="https://www.linkedin.com/in/daniel-navarro-8910b6346/">LinkedIn</a></p></section>
+</main>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
