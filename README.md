@@ -3,6 +3,8 @@
 **I design and build interactive websites with a strong visual identity.**
 Art direction, 3D and motion for the web. I'm still a student, and this is where I keep what I build.
 
+**[Open my portfolio](https://danyvhz.github.io/DanyVhz/en/)** · [En español](https://danyvhz.github.io/DanyVhz/)
+
 ### [Heyner Rutas](https://danyvhz.github.io/HEYNER-RUTAS/)
 A site for the painter who made the route signs of Bogotá's old buses. Type your destination, design your own sign and send it to him on WhatsApp. Work in progress. [Code](https://github.com/DanyVhz/HEYNER-RUTAS)
 
