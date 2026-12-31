@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 const $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const raiz = document.documentElement;
 const base = document.body.dataset.base;
+raiz.classList.replace('sinjs','js');
 const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tactil = matchMedia('(pointer:coarse)').matches;
 
@@ -18,35 +19,50 @@ if (!calma && !tactil) {
 /* fondo, tinta y botón de cada sabor de POP! Fizz */
 const SABORES = [['#daf525', '#000000', '#daf525'], ['#ff7a3d', '#000000', '#ff7a3d'], ['#270901', '#fff3df', '#270901'], ['#ff8fb0', '#000000', '#ff8fb0']];
 
-/* entrada: la frase sube renglón a renglón y los huecos esperan a sus objetos */
-const h1 = document.querySelector('.portada .hero h1');
-if (h1 && !calma) {
-  for (const n of [...h1.childNodes, ...(h1.querySelector('.nombre')?.childNodes || [])]) {
-    if (n.nodeType !== 3) continue;
-    const f = document.createDocumentFragment();
-    n.textContent.split(/(\s+)/).forEach((w) => {
-      if (!w.trim()) return f.append(w);
-      const s = document.createElement('span'); s.className = 'pal';
-      const d = document.createElement('span'); d.textContent = w; s.append(d); f.append(s);
-    });
-    n.replaceWith(f);
-  }
-  document.fonts.load('600 60px Mona').finally(() => {
-    raiz.classList.add('entra');
-    gsap.fromTo('.pal>span', { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.07, clearProps: 'transform' });
-  });
-} else raiz.classList.add('entra');
+// La portada nunca depende del módulo ni de la carga de las fuentes.
+if (!calma) {
+  gsap.from('.linea', { y: 20, duration: .68, ease: 'power3.out', stagger: .065, clearProps: 'transform' });
+}
+function alSabor(i) {
+        const s = document.querySelector('.proyecto.pop'), [campo, tinta, sobre] = SABORES[i];
+        s.querySelector('.lectura').textContent = ['Acid Lime','Bitter Citrus','Carbon Black','Sour Tonic'][i];
+        s.style.setProperty('--campo', campo); s.style.setProperty('--tinta', tinta); s.style.setProperty('--acento', tinta); s.style.setProperty('--sobre', sobre);
+      }
+let escena, saborPlano=0;
+function alternativa() {
+  const boton = document.querySelector('.pop:not(.en3d) [data-gesto="lata"]');
+  if(!boton) return;
+  boton.textContent = document.documentElement.lang==='es'?'Cambiar sabor':'Change flavour';
+  boton.classList.add('plano');
+}
+document.querySelector('.lienzo canvas')?.addEventListener('webglcontextlost',()=>setTimeout(alternativa,0));
 
-/* controles */
-let escena;
-const espera = []; // gestos pedidos antes de que cargue el 3D
-const pide = (f) => (escena ? f(escena) : espera.push(f));
-$$('[data-gesto]').forEach((b) => b.addEventListener('click', () => pide((s) => s.gesto(b.dataset.gesto))));
 const destino = document.getElementById('destino');
-destino?.addEventListener('input', () => {
+function personaliza() {
   const t = destino.value.toLocaleUpperCase('es').replace(/[^\p{L}\p{N} .·ª-]/gu, '').trim();
-  pide((s) => s.destino(t || 'USAQUÉN'));
-});
+  escena?.destino(t || 'USAQUÉN');
+  const enlace = destino.closest('.texto').querySelector('.ir');
+  const datos = ['12B','',t,'K.15','C.100','CHAPINERO\nEL LAGO\nTEUSAQUILLO','renglones','mezcla','clasica','#97241d','#efe8d6','#e8b023','#1d1b1a','nueva'];
+  const token = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(datos)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  enlace.hash = t ? 't='+token : '';
+  enlace.firstChild.textContent = t ? (document.documentElement.lang === 'es' ? 'Seguir diseñando ' : 'Keep designing ') : (document.documentElement.lang === 'es' ? 'Ver web ' : 'Visit site ');
+}
+destino?.addEventListener('input', personaliza);
+$$('[data-gesto]').forEach(b => b.addEventListener('click', () => {
+  if(b.classList.contains('plano')){
+    saborPlano=(saborPlano+1)%4;
+    alSabor(saborPlano);
+    const img = document.querySelector('.pop .p-lata img');
+    img.src = base + 'img/shot-front' + saborPlano + '.webp';
+    return;
+  }
+  escena?.gesto(b.dataset.gesto);
+  if (b.dataset.gesto === 'ramo') {
+    const n = (Number(b.dataset.n || 1) % 3) + 1;
+    b.dataset.n = n;
+    b.closest('.texto').querySelector('.lectura').textContent = (document.documentElement.lang === 'es' ? 'Ramo ' : 'Bouquet ') + n + ' / 3';
+  }
+}));
 $$('[data-copia]').forEach((b) => {
   const antes = b.textContent;
   b.addEventListener('click', async () => {
@@ -72,17 +88,34 @@ async function tresD() {
     const { arrancar } = await import('./escena.js');
     escena = await arrancar({
       base, calma, gsap,
-      alSabor(i) {
-        const s = document.querySelector('.proyecto.pop'), [campo, tinta, sobre] = SABORES[i];
-        s.style.setProperty('--campo', campo); s.style.setProperty('--tinta', tinta); s.style.setProperty('--acento', tinta); s.style.setProperty('--sobre', sobre);
-      },
+      alSabor,
       alAbrir(si) { $$('[data-abre]').forEach((b) => (b.textContent = si ? b.dataset.cierra : b.dataset.abre)); },
     });
     raiz.classList.add('listo');
-    espera.splice(0).forEach((f) => f(escena));
+    for (const id of Object.keys(escena.objetos)) {
+      $$(`[data-obj="${id}"]`).forEach(el => {
+        el.classList.add('en3d');
+        el.closest('.proyecto')?.classList.add('en3d');
+      });
+    }
+    alternativa();
+    if (destino?.value) personaliza();
     if (/[?&]prueba/.test(location.search)) window.escena = escena;
   } catch (err) { console.warn('3D no disponible:', err); sin3D(); }
 }
-function sin3D() { raiz.classList.add('sin3d'); }
+function sin3D() { raiz.classList.add('sin3d'); alternativa(); }
 const luego = window.requestIdleCallback || ((f) => setTimeout(f, 200));
 if (document.readyState === 'complete') luego(tresD); else addEventListener('load', () => luego(tresD));
+
+import {demo,tipo} from './experimentos.js';
+if(document.getElementById('averia')) demo();
+if(document.getElementById('cartel')) tipo();
+for (const a of $$('.hero a.pieza')) {
+  let x=0, y=0, inicio=0;
+  a.addEventListener('pointerdown', e=>{x=e.clientX;y=e.clientY;inicio=e.timeStamp;});
+  a.addEventListener('click', e=>{
+    if (e.detail && (Math.hypot(e.clientX-x,e.clientY-y)>6 || e.timeStamp-inicio>240)) {
+      e.preventDefault(); e.stopPropagation();
+    }
+  });
+}

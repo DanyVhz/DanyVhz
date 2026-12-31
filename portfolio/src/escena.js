@@ -86,7 +86,10 @@ export async function arrancar({ base, calma, gsap, alSabor, alAbrir }) {
           l.grupo.position.x = t * 0.022 * Math.sin(o.reloj * 71);
           l.grupo.position.y = t * 0.018 * Math.sin(o.reloj * 83) - o.golpe * 0.06;
         },
-        async sigue(o) { o.sabor = (o.sabor + 1) % 4; const i = o.sabor; pide((i + 1) % 4); const t = await pide(i); if (i === o.sabor) { l.poner(t); alSabor?.(i); sucio = 4; } },
+        async sigue(o) { o.sabor = (o.sabor + 1) % 4; const i = o.sabor; let t;
+          try { t = await pide(i); }
+          catch { etiquetas[i] = null; return; }
+           if (i === o.sabor) { l.poner(t); alSabor?.(i); sucio = 4; } },
       });
     },
     async ramo() {
@@ -95,7 +98,13 @@ export async function arrancar({ base, calma, gsap, alSabor, alAbrir }) {
       nuevo('ramo', r.grupo, 1, { rot: [0, 0, 0], libre: false, suelto: 0, siguiente: r.siguiente, pose: (o) => r.pose(o.suelto, o.yaw) });
     },
   };
-  await Promise.all(Object.keys(huecos).map((id) => tareas[id]()));
+  // Una descarga fallida conserva su propia ilustración sin bloquear el resto.
+  const ids = Object.keys(huecos);
+  const carga = await Promise.allSettled(ids.map(id => tareas[id]()));
+  carga.forEach((r, i) => {
+    if (r.status === 'rejected') console.warn('Modelo no disponible', ids[i], r.reason);
+  });
+  if (!Object.keys(objetos).length) { renderer.dispose(); throw Error('Sin modelos'); }
 
   /* espuma */
   const N = 220, pos = new Float32Array(N * 3), dat = new Float32Array(N * 2), vel = [];
@@ -181,7 +190,7 @@ export async function arrancar({ base, calma, gsap, alSabor, alAbrir }) {
 
   /* bucle */
   let yAntes = -1, lento = 0, cuenta = 0, reloj = 0;
-  const activa = (o) => o.agarra || o.pulsa || o.golpe > 0.002 || Math.abs(o.vy) > 0.004 || Math.abs(o.vp) > 0.004 || o.entra < 1 || o.fuerza > 0.004 || gsap.isTweening(o) || o.ocupado || Math.abs(o.sx - o.ax) > 0.002 || Math.abs(o.sy - o.ay) > 0.002 || (!o.agarra && Math.abs(o.yaw - (o.libre ? Math.round(o.yaw / 6.2832) * 6.2832 : 0)) > 0.004);
+  const activa = (o) => o.agarra || o.pulsa || o.golpe > 0.002 || Math.abs(o.pitch) > 0.002 || Math.abs(o.vy) > 0.004 || Math.abs(o.vp) > 0.004 || (o.marco.visible && o.entra < 1) || Math.abs(o.fuerza - (o.abre || 0)) > 0.004 || gsap.isTweening(o) || o.ocupado || Math.abs(o.sx - o.ax) > 0.002 || Math.abs(o.sy - o.ay) > 0.002 || (!o.agarra && Math.abs(o.yaw - (o.libre ? Math.round(o.yaw / 6.2832) * 6.2832 : 0)) > 0.004);
   function cuadro(_, msDelta) {
     const dt = Math.min(0.033, (msDelta || 16) / 1000);
     const y = scrollY;
@@ -225,7 +234,7 @@ export async function arrancar({ base, calma, gsap, alSabor, alAbrir }) {
       /* la fuerza del gesto ensancha el título de su sección */
       const f = limita(Math.max(Math.abs(o.vy) * 0.09, o.abre || 0, o.presion || 0, o.golpe || 0, o.suelto || 0));
       o.fuerza += (f - o.fuerza) * Math.min(1, dt * 12);
-      if (o.fuerza < 0.003) o.fuerza = 0;
+      if (Math.abs(o.fuerza - f) < 0.003) o.fuerza = f;
       const sec = seccion(id);
       if (sec && Math.abs((o.puesta ?? -1) - o.fuerza) > 0.002) { o.puesta = o.fuerza; sec.style.setProperty('--f', o.fuerza.toFixed(3)); }
       if (!visto) continue;
@@ -257,6 +266,11 @@ export async function arrancar({ base, calma, gsap, alSabor, alAbrir }) {
     if (mueve && msDelta < 200) { lento += msDelta; if (++cuenta === 40) { if (lento / 40 > 26 && dpr > 0.8) { dpr = Math.max(0.75, dpr * 0.78); medir(); } lento = cuenta = 0; } }
   }
   gsap.ticker.add(cuadro);
+  lienzo.addEventListener('webglcontextlost', () => {
+    gsap.ticker.remove(cuadro);
+    document.querySelectorAll('.en3d').forEach(el => el.classList.remove('en3d'));
+    document.documentElement.classList.add('sin3d');
+  }, { once: true });
   return {
     gesto: (id) => objetos[id] && gestos[id](objetos[id]),
     destino: (t) => { objetos.rotulo?.poner(t); if (objetos.rotulo && !calma) objetos.rotulo.vy += 0.9; sucio = 3; },

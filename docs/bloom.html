@@ -16,7 +16,7 @@
 <link rel="icon" href="./icono.svg">
 <link rel="preload" href="./fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./estilo.css">
-<script>document.documentElement.className='js'</script>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"BLOOM","url":"https://danyvhz.github.io/BLOOM/","description":"Un estudio floral ficticio para quien sabe qué quiere decir, pero no qué ramo regalar. Eliges por ocasión o lo compones tallo a tallo.","author":{"@type":"Person","name":"Daniel Navarro","url":"https://danyvhz.github.io/DanyVhz/","sameAs":["https://github.com/DanyVhz","https://www.linkedin.com/in/daniel-navarro-8910b6346/"]}}</script>
 </head>
 <body class="caso" data-base="./">
@@ -25,6 +25,7 @@
 <header class="cabecera"><nav aria-label="Principal">
 <a class="yo" href="./">Daniel Navarro</a>
 <a href="./#proyectos">Proyectos</a>
+<a class="solojs" href="./#lab">Lab</a>
 <a href="./#sobre">Sobre mí</a>
 <a href="./#contacto">Contacto</a>
 <a class="idioma" lang="en" hreflang="en" href="en/bloom.html">English</a>
@@ -34,9 +35,11 @@
 <h1>BLOOM</h1>
 <div class="pieza p-ramo" data-obj="ramo"><img src="./img/pieza-ramo.webp" width="800" height="800" alt="Ramo de BLOOM" draggable="false"></div>
 <div class="texto"><p class="corto">Un estudio floral ficticio para quien sabe qué quiere decir, pero no qué ramo regalar. Eliges por ocasión o lo compones tallo a tallo.</p>
-<button class="gesto solojs" type="button" data-gesto="ramo">Hacer otro ramo</button>
-<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/BLOOM/">Abrir la web</a><a href="https://github.com/DanyVhz/BLOOM">Código</a></p></div>
+<button class="gesto solojs" type="button" data-gesto="ramo">Hacer otro ramo</button><span class="lectura" role="status"></span>
+<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/BLOOM/">Ver web <span aria-hidden="true" class="flecha">→</span></a><a href="https://github.com/DanyVhz/BLOOM">Código</a></p></div>
 </header>
+<section class="criterio"><h2>¿Cómo empezar un ramo sin conocer las flores?</h2><div><h3>Decisión</h3><p>Se puede partir de una ocasión o de una paleta. Una receta precarga el editor y deja cada tallo disponible para moverlo.</p></div><div><h3>Resultado</h3><p>Cinco recetas, hasta quince tallos por ramo y una tarjeta que se guarda como PNG.</p></div></section>
+
 <dl class="ficha"><div><dt>Tipo</dt><dd>Concepto</dd></div><div><dt>Hecho con</dt><dd>HTML, CSS, JavaScript y Canvas 2D, sin librerías</dd></div><div><dt>Idioma de la web</dt><dd>Español</dd></div><div><dt>Estado</dt><dd>Terminada. Falta probarla en Safari, Firefox y móviles reales</dd></div></dl>
 <figure class="ancha"><a href="https://danyvhz.github.io/BLOOM/"><img src="./img/casos/bloom-portada.webp" width="1280" height="800" alt="Portada de BLOOM con un ramo de calas burdeos" loading="lazy"></a></figure>
 <section class="tramo solo"><div><h2>Empezar por lo que quieres decir</h2><p>«Te quiero», «Perdóname» o «Porque sí» ordenan los doce ramos de la colección. Si ninguno encaja, el atelier te deja hacer el tuyo. Los dos caminos acaban igual, con una tarjeta que puedes guardar.</p></div></section>
@@ -46,9 +49,10 @@
 <section class="tramo solo"><div><h2>Imágenes</h2><p>Los ramos y los tallos son imágenes generadas con IA a partir de referencias del proyecto. Las fotos del estudio y varias de las flores vienen de Unsplash, con sus autores en los créditos del repositorio.</p></div></section>
 </article>
 <a class="siguiente" href="heyner.html" style="--campo:#143a6e;--tinta:#f8efd8;--acento:#f4b32e;--sobre:#1d1b1a"><span>Siguiente proyecto</span><strong>Heyner Rutas</strong></a>
-<section class="contacto" id="contacto"><h2>¿Quieres comentarme algo de un proyecto?</h2>
+<section class="contacto" id="contacto"><h2>¿Trabajamos juntos?</h2>
+<p class="invitacion">Para prácticas, puestos de frontend o una web para tu negocio, cuéntame qué tienes en mente.</p>
 <p class="correo"><a href="mailto:daniihz2812@gmail.com">daniihz2812<wbr>@gmail.com</a></p>
-<p class="redes"><button class="copiar solojs" type="button" data-copia="daniihz2812@gmail.com" data-hecho="Correo copiado">Copiar el correo</button><a href="https://github.com/DanyVhz">GitHub</a><a href="https://www.linkedin.com/in/daniel-navarro-8910b6346/">LinkedIn</a></p></section>
+<p class="redes"><button class="copiar solojs" type="button" data-copia="daniihz2812@gmail.com" data-hecho="Correo copiado">Copiar el correo</button><a href="https://github.com/DanyVhz">GitHub</a><a href="https://www.linkedin.com/in/daniel-navarro-8910b6346/">LinkedIn</a><a class="cv" href="./Daniel-Navarro-ES.pdf" download>Descargar CV <span>PDF ↓</span></a></p></section>
 </main>
 <script type="module" src="./js/app.js"></script>
 </body>

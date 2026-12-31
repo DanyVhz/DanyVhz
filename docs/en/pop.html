@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>POP! Fizz. How it was made | Daniel Navarro</title>
-<meta name="description" content="A made-up soda brand that behaves like a shaken can: it builds pressure and lets go. Press and hold the can to see.">
+<meta name="description" content="A made-up soda brand that behaves like a shaken can: it builds pressure and lets go. Mix four flavours in a box of twelve.">
 <meta name="theme-color" content="#daf525">
 <link rel="canonical" href="https://danyvhz.github.io/DanyVhz/en/pop.html">
 <link rel="alternate" hreflang="es" href="https://danyvhz.github.io/DanyVhz/pop.html">
 <link rel="alternate" hreflang="en" href="https://danyvhz.github.io/DanyVhz/en/pop.html">
 <link rel="alternate" hreflang="x-default" href="https://danyvhz.github.io/DanyVhz/pop.html">
 <meta property="og:type" content="website"><meta property="og:url" content="https://danyvhz.github.io/DanyVhz/en/pop.html">
-<meta property="og:title" content="POP! Fizz. How it was made | Daniel Navarro"><meta property="og:description" content="A made-up soda brand that behaves like a shaken can: it builds pressure and lets go. Press and hold the can to see.">
+<meta property="og:title" content="POP! Fizz. How it was made | Daniel Navarro"><meta property="og:description" content="A made-up soda brand that behaves like a shaken can: it builds pressure and lets go. Mix four flavours in a box of twelve.">
 <meta property="og:image" content="https://danyvhz.github.io/DanyVhz/img/casos/pop-portada.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icono.svg">
 <link rel="preload" href="../fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
-<script>document.documentElement.className='js'</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"POP! Fizz","url":"https://danyvhz.github.io/POP-Fizz/","description":"A made-up soda brand that behaves like a shaken can: it builds pressure and lets go. Press and hold the can to see.","author":{"@type":"Person","name":"Daniel Navarro","url":"https://danyvhz.github.io/DanyVhz/","sameAs":["https://github.com/DanyVhz","https://www.linkedin.com/in/daniel-navarro-8910b6346/"]}}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"POP! Fizz","url":"https://danyvhz.github.io/POP-Fizz/","description":"A made-up soda brand that behaves like a shaken can: it builds pressure and lets go. Mix four flavours in a box of twelve.","author":{"@type":"Person","name":"Daniel Navarro","url":"https://danyvhz.github.io/DanyVhz/","sameAs":["https://github.com/DanyVhz","https://www.linkedin.com/in/daniel-navarro-8910b6346/"]}}</script>
 </head>
 <body class="caso" data-base="../">
 <a class="salto" href="#contenido">Skip to content</a>
@@ -25,6 +25,7 @@
 <header class="cabecera"><nav aria-label="Main">
 <a class="yo" href="./">Daniel Navarro</a>
 <a href="./#proyectos">Projects</a>
+<a class="solojs" href="./#lab">Lab</a>
 <a href="./#sobre">About</a>
 <a href="./#contacto">Contact</a>
 <a class="idioma" lang="es" hreflang="es" href="../pop.html">Español</a>
@@ -33,10 +34,12 @@
 <article><header class="proyecto apertura pop" data-campo style="--campo:#daf525;--tinta:#000000;--acento:#000000;--sobre:#daf525">
 <h1>POP! Fizz</h1>
 <div class="pieza p-lata" data-obj="lata"><img src="../img/pieza-lata.webp" width="800" height="800" alt="POP! Fizz can" draggable="false"></div>
-<div class="texto"><p class="corto">A made-up soda brand that behaves like a shaken can: it builds pressure and lets go. Press and hold the can to see.</p>
-<button class="gesto solojs" type="button" data-gesto="lata">Shake and release</button>
-<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/POP-Fizz/">Open the site</a><a href="https://github.com/DanyVhz/POP-Fizz">Code</a></p></div>
+<div class="texto"><p class="corto">A made-up soda brand that behaves like a shaken can: it builds pressure and lets go. Mix four flavours in a box of twelve.</p>
+<button class="gesto solojs" type="button" data-gesto="lata">Shake and release</button><span class="lectura" role="status"></span>
+<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/POP-Fizz/">Visit site <span aria-hidden="true" class="flecha">→</span></a><a href="https://github.com/DanyVhz/POP-Fizz">Code</a></p></div>
 </header>
+<section class="criterio"><h2>What happens when 3D runs slowly?</h2><div><h3>Design decision</h3><p>A two-dimensional version keeps flavour selection, colour changes and the box builder available.</p></div><div><h3>Result</h3><p>In the documented 1366 × 768 local test, 2D startup went from 3.8 to 0.7 MB.</p></div></section>
+
 <dl class="ficha"><div><dt>Type</dt><dd>Concept</dd></div><div><dt>Built with</dt><dd>Three.js, GSAP, Lenis and Web Audio, no framework</dd></div><div><dt>Site language</dt><dd>English</dd></div><div><dt>Status</dt><dd>Finished. A screen-reader pass is still to be done</dd></div></dl>
 <figure class="ancha"><a href="https://danyvhz.github.io/POP-Fizz/"><img src="../img/casos/pop-portada.webp" width="1440" height="860" alt="POP! Fizz landing page with the Acid Lime can" loading="lazy"></a></figure>
 <section class="tramo"><div><h2>One second of pressure</h2><p>Everything comes from the moment a can opens: tension, crack, release. The page does the same. Letters squash while you hold, the headline snaps back when you let go and each flavour pushes the last one off the screen.</p></div><figure><video src="../video/pop-recorrido.mp4" poster="../video/pop-recorrido.webp" width="720" height="450" aria-label="Tour of the site: opening, flavours, pressure chamber and box" muted loop playsinline controls preload="none"></video></figure></section>
@@ -45,9 +48,10 @@
 <section class="tramo"><div><h2>When the device can’t handle 3D</h2><p>The can redraws only when it changes position. If frames are slow the resolution drops, and if that isn’t enough the page switches to 2D. In that mode, startup at 1366 × 768 went from 3.8 MB to 0.7 MB of local files.</p></div><figure><img src="../img/casos/pop-caja.webp" width="1440" height="780" alt="Twelve-can box with all four flavours" loading="lazy"></figure></section>
 </article>
 <a class="siguiente" href="bloom.html" style="--campo:#4e1026;--tinta:#f8e6df;--acento:#f8e6df;--sobre:#4e1026"><span>Next project</span><strong>BLOOM</strong></a>
-<section class="contacto" id="contacto"><h2>Want to talk about one of the projects?</h2>
+<section class="contacto" id="contacto"><h2>Let’s work together.</h2>
+<p class="invitacion">For internships, frontend roles or a new website, tell me what you have in mind.</p>
 <p class="correo"><a href="mailto:daniihz2812@gmail.com">daniihz2812<wbr>@gmail.com</a></p>
-<p class="redes"><button class="copiar solojs" type="button" data-copia="daniihz2812@gmail.com" data-hecho="Address copied">Copy the address</button><a href="https://github.com/DanyVhz">GitHub</a><a href="https://www.linkedin.com/in/daniel-navarro-8910b6346/">LinkedIn</a></p></section>
+<p class="redes"><button class="copiar solojs" type="button" data-copia="daniihz2812@gmail.com" data-hecho="Address copied">Copy the address</button><a href="https://github.com/DanyVhz">GitHub</a><a href="https://www.linkedin.com/in/daniel-navarro-8910b6346/">LinkedIn</a><a class="cv" href="../Daniel-Navarro-EN.pdf" download>Download CV <span>PDF ↓</span></a></p></section>
 </main>
 <script type="module" src="../js/app.js"></script>
 </body>

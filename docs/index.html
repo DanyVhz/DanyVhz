@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Navarro. Webs que se pueden tocar</title>
-<meta name="description" content="Portfolio de Daniel Navarro: cuatro webs interactivas con 3D, movimiento y dirección de arte propia.">
+<meta name="description" content="Daniel Navarro, desarrollador frontend en Madrid. Cuatro webs interactivas, una aplicación de taller con Node.js y SQLite y un laboratorio de tipografía.">
 <meta name="theme-color" content="#f1f1f2">
 <link rel="canonical" href="https://danyvhz.github.io/DanyVhz/">
 <link rel="alternate" hreflang="es" href="https://danyvhz.github.io/DanyVhz/">
 <link rel="alternate" hreflang="en" href="https://danyvhz.github.io/DanyVhz/en/">
 <link rel="alternate" hreflang="x-default" href="https://danyvhz.github.io/DanyVhz/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://danyvhz.github.io/DanyVhz/">
-<meta property="og:title" content="Daniel Navarro. Webs que se pueden tocar"><meta property="og:description" content="Portfolio de Daniel Navarro: cuatro webs interactivas con 3D, movimiento y dirección de arte propia.">
+<meta property="og:title" content="Daniel Navarro. Webs que se pueden tocar"><meta property="og:description" content="Daniel Navarro, desarrollador frontend en Madrid. Cuatro webs interactivas, una aplicación de taller con Node.js y SQLite y un laboratorio de tipografía.">
 <meta property="og:image" content="https://danyvhz.github.io/DanyVhz/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./icono.svg">
 <link rel="preload" href="./fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./estilo.css">
-<script>document.documentElement.className='js'</script>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Navarro","url":"https://danyvhz.github.io/DanyVhz/","sameAs":["https://github.com/DanyVhz","https://www.linkedin.com/in/daniel-navarro-8910b6346/"]}</script>
 </head>
 <body class="portada" data-base="./">
@@ -25,54 +25,77 @@
 <header class="cabecera"><nav aria-label="Principal">
 
 <a href="#proyectos">Proyectos</a>
+<a class="solojs" href="#lab">Lab</a>
 <a href="#sobre">Sobre mí</a>
 <a href="#contacto">Contacto</a>
 <a class="idioma" lang="en" hreflang="en" href="en/">English</a>
 </nav></header>
 <main id="contenido">
-<section class="hero"><h1><span class="nombre">Daniel Navarro</span> <span class="pieza p-rotulo" data-obj="rotulo" aria-hidden="true"><img src="./img/pieza-rotulo.webp" width="800" height="800" alt="" draggable="false"></span> hace webs <span class="pieza p-auriculares" data-obj="auriculares" aria-hidden="true"><img src="./img/pieza-auriculares.webp" width="800" height="800" alt="" draggable="false"></span> que se pueden <span class="pieza p-lata" data-obj="lata" aria-hidden="true"><img src="./img/pieza-lata.webp" width="800" height="800" alt="" draggable="false"></span> tocar <span class="pieza p-ramo" data-obj="ramo" aria-hidden="true"><img src="./img/pieza-ramo.webp" width="800" height="800" alt="" draggable="false"></span></h1><p class="pista solojs">Cada objeto sale de un proyecto. Gíralos, abre los auriculares o mantén pulsada la lata.</p></section>
-<div id="proyectos">
-<section class="proyecto heyner" data-campo style="--campo:#143a6e;--tinta:#f8efd8;--acento:#f4b32e;--sobre:#1d1b1a" aria-labelledby="t-heyner">
-<h2 id="t-heyner">Heyner Rutas</h2>
+<section class="hero"><h1 aria-label="Daniel Navarro hace webs que se pueden tocar"><span class="linea"><span class="nombre">Daniel Navarro</span></span> <span class="linea"><a class="pieza p-rotulo" data-obj="rotulo" href="#heyner" aria-label="Ir a Heyner Rutas" title="Heyner Rutas"><img src="./img/pieza-rotulo.webp" width="800" height="800" alt="" draggable="false"></a> hace webs <a class="pieza p-auriculares" data-obj="auriculares" href="#nocturne" aria-label="Ir a NOCTURNE N1" title="NOCTURNE N1"><img src="./img/pieza-auriculares.webp" width="800" height="800" alt="" draggable="false"></a></span> <span class="linea">que se pueden</span> <span class="linea"><a class="pieza p-lata" data-obj="lata" href="#pop" aria-label="Ir a POP! Fizz" title="POP! Fizz"><img src="./img/pieza-lata.webp" width="800" height="800" alt="" draggable="false"></a> tocar <a class="pieza p-ramo" data-obj="ramo" href="#bloom" aria-label="Ir a BLOOM" title="BLOOM"><img src="./img/pieza-ramo.webp" width="800" height="800" alt="" draggable="false"></a></span></h1><div class="presenta"><p>Desarrollador frontend creativo<br><span>Madrid · Diseño y desarrollo web</span></p><a class="ir" href="#proyectos">Ver proyectos ↓</a><a href="#contacto">Hablemos <span aria-hidden="true" class="flecha">→</span></a></div></section>
+<nav id="proyectos" class="indice" aria-label="Índice de proyectos"><a href="#heyner"><small>01</small>Heyner Rutas<span>↓</span></a><a href="#nocturne"><small>02</small>NOCTURNE N1<span>↓</span></a><a href="#pop"><small>03</small>POP! Fizz<span>↓</span></a><a href="#bloom"><small>04</small>BLOOM<span>↓</span></a><a href="#caballete"><small>05</small>Caballete<span>↓</span></a></nav>
+<div class="obras">
+<section id="heyner" class="proyecto heyner" data-campo style="--campo:#143a6e;--tinta:#f8efd8;--acento:#f4b32e;--sobre:#1d1b1a" aria-labelledby="t-heyner">
+<p class="meta">01 / Oficio y comercio · En desarrollo</p><h2 id="t-heyner">Heyner Rutas</h2>
 <div class="pieza p-rotulo" data-obj="rotulo"><img src="./img/pieza-rotulo.webp" width="800" height="800" alt="Tabla de ruta de madera" draggable="false" loading="lazy"></div>
 <div class="texto"><p class="corto">Durante décadas, una tabla pintada en el parabrisas decía adónde iba cada bus de Bogotá. Heyner Navarro las hacía. Esta web enseña a leerlas y te deja pedirle la tuya.</p>
-<label class="destino solojs"><span>¿Para dónde vas?</span><input id="destino" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Tu destino"></label>
-<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/HEYNER-RUTAS/">Abrir la web</a><a href="heyner.html">Cómo está hecha</a><a href="https://github.com/DanyVhz/HEYNER-RUTAS">Código</a></p>
-<p class="estado">Web para una persona real. Vista previa. Faltan precios, plazos y fotos de sus tablas.</p></div>
-<a class="captura" href="https://danyvhz.github.io/HEYNER-RUTAS/" tabindex="-1" aria-hidden="true"><img src="./img/casos/heyner-portada-s.webp" width="720" height="409" alt="" loading="lazy"></a>
+<label class="destino solojs"><span>¿Para dónde vas?</span><input id="destino" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Tu destino"></label><span class="lectura" role="status"></span>
+<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/HEYNER-RUTAS/">Ver web <span aria-hidden="true" class="flecha">→</span></a><a href="heyner.html">Ver caso</a><a href="https://github.com/DanyVhz/HEYNER-RUTAS">Código</a></p>
+</div>
+<a href="heyner.html" class="captura" aria-label="Ver caso · Heyner Rutas"><img loading="lazy" src="./img/casos/heyner-portada.webp" alt="Portada de Heyner Rutas: una buseta verde y crema con una tabla de ruta a Usaquén"><img loading="lazy" src="./img/casos/heyner-disena.webp" alt="Diseñador"></a>
 </section>
-<section class="proyecto nocturne" data-campo style="--campo:#c6c2cd;--tinta:#17151b;--acento:#17151b;--sobre:#ffffff" aria-labelledby="t-nocturne">
-<h2 id="t-nocturne">NOCTURNE N1</h2>
+<section id="nocturne" class="proyecto nocturne" data-campo style="--campo:#c6c2cd;--tinta:#17151b;--acento:#17151b;--sobre:#ffffff" aria-labelledby="t-nocturne">
+<p class="meta">02 / Concepto · Producto 3D y sonido</p><h2 id="t-nocturne">NOCTURNE N1</h2>
 <div class="pieza p-auriculares" data-obj="auriculares"><img src="./img/pieza-auriculares.webp" width="800" height="800" alt="Auriculares N1" draggable="false" loading="lazy"></div>
-<div class="texto"><p class="corto">La página de unos auriculares que no existen. Se abren pieza a pieza, apagan el ruido de la calle y llevan tus iniciales grabadas.</p>
-<button class="gesto solojs" type="button" data-gesto="auriculares" data-abre="Abrir los auriculares" data-cierra="Cerrar los auriculares">Abrir los auriculares</button>
-<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/NOCTURNE/">Abrir la web</a><a href="nocturne.html">Cómo está hecha</a><a href="https://github.com/DanyVhz/NOCTURNE">Código</a></p>
-<p class="estado">Concepto. Terminada. Falta medir la fluidez en móviles reales.</p></div>
-<a class="captura" href="https://danyvhz.github.io/NOCTURNE/" tabindex="-1" aria-hidden="true"><img src="./img/casos/nocturne-portada-s.webp" width="720" height="386" alt="" loading="lazy"></a>
+<div class="texto"><p class="corto">Unos auriculares de concepto para experimentar el silencio. Se abren pieza a pieza, apagan el ruido de la calle y llevan tus iniciales grabadas.</p>
+<button class="gesto solojs" type="button" data-gesto="auriculares" data-abre="Abrir los auriculares" data-cierra="Cerrar los auriculares">Abrir los auriculares</button><span class="lectura" role="status"></span>
+<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/NOCTURNE/">Ver web <span aria-hidden="true" class="flecha">→</span></a><a href="nocturne.html">Ver caso</a><a href="https://github.com/DanyVhz/NOCTURNE">Código</a></p>
+</div>
+<a href="nocturne.html" class="captura" aria-label="Ver caso · NOCTURNE N1"><img loading="lazy" src="./img/casos/nocturne-portada.webp" alt="Portada de NOCTURNE con los auriculares N1 en grafito"><img loading="lazy" src="./img/casos/nocturne-acabados.webp" alt="Acabados"></a>
 </section>
-<section class="proyecto pop" data-campo style="--campo:#daf525;--tinta:#000000;--acento:#000000;--sobre:#daf525" aria-labelledby="t-pop">
-<h2 id="t-pop">POP! Fizz</h2>
+<section id="pop" class="proyecto pop" data-campo style="--campo:#daf525;--tinta:#000000;--acento:#000000;--sobre:#daf525" aria-labelledby="t-pop">
+<p class="meta">03 / Concepto · Dirección de arte y movimiento</p><h2 id="t-pop">POP! Fizz</h2>
 <div class="pieza p-lata" data-obj="lata"><img src="./img/pieza-lata.webp" width="800" height="800" alt="Lata de POP! Fizz" draggable="false" loading="lazy"></div>
-<div class="texto"><p class="corto">Una marca de refresco inventada que se comporta como una lata agitada: acumula presión y la suelta. Mantén pulsada la lata y verás.</p>
-<button class="gesto solojs" type="button" data-gesto="lata">Agitar y soltar</button>
-<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/POP-Fizz/">Abrir la web</a><a href="pop.html">Cómo está hecha</a><a href="https://github.com/DanyVhz/POP-Fizz">Código</a></p>
-<p class="estado">Concepto. Terminada. Falta una prueba con lector de pantalla.</p></div>
-<a class="captura" href="https://danyvhz.github.io/POP-Fizz/" tabindex="-1" aria-hidden="true"><img src="./img/casos/pop-portada-s.webp" width="720" height="430" alt="" loading="lazy"></a>
+<div class="texto"><p class="corto">Una marca de refresco inventada que se comporta como una lata agitada: acumula presión y la suelta. Puedes combinar cuatro sabores en una caja de doce.</p>
+<button class="gesto solojs" type="button" data-gesto="lata">Agitar y soltar</button><span class="lectura" role="status"></span>
+<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/POP-Fizz/">Ver web <span aria-hidden="true" class="flecha">→</span></a><a href="pop.html">Ver caso</a><a href="https://github.com/DanyVhz/POP-Fizz">Código</a></p>
+</div>
+<a href="pop.html" class="captura" aria-label="Ver caso · POP! Fizz"><img loading="lazy" src="./img/casos/pop-portada.webp" alt="Portada de POP! Fizz con la lata Acid Lime"><img loading="lazy" src="./img/casos/pop-caja.webp" alt="Caja de doce"></a>
 </section>
-<section class="proyecto bloom" data-campo style="--campo:#4e1026;--tinta:#f8e6df;--acento:#f8e6df;--sobre:#4e1026" aria-labelledby="t-bloom">
-<h2 id="t-bloom">BLOOM</h2>
+<section id="bloom" class="proyecto bloom" data-campo style="--campo:#4e1026;--tinta:#f8e6df;--acento:#f8e6df;--sobre:#4e1026" aria-labelledby="t-bloom">
+<p class="meta">04 / Concepto · Editor floral en Canvas</p><h2 id="t-bloom">BLOOM</h2>
 <div class="pieza p-ramo" data-obj="ramo"><img src="./img/pieza-ramo.webp" width="800" height="800" alt="Ramo de BLOOM" draggable="false" loading="lazy"></div>
 <div class="texto"><p class="corto">Un estudio floral ficticio para quien sabe qué quiere decir, pero no qué ramo regalar. Eliges por ocasión o lo compones tallo a tallo.</p>
-<button class="gesto solojs" type="button" data-gesto="ramo">Hacer otro ramo</button>
-<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/BLOOM/">Abrir la web</a><a href="bloom.html">Cómo está hecha</a><a href="https://github.com/DanyVhz/BLOOM">Código</a></p>
-<p class="estado">Concepto. Terminada. Falta probarla en Safari, Firefox y móviles reales.</p></div>
-<a class="captura" href="https://danyvhz.github.io/BLOOM/" tabindex="-1" aria-hidden="true"><img src="./img/casos/bloom-portada-s.webp" width="720" height="450" alt="" loading="lazy"></a>
+<button class="gesto solojs" type="button" data-gesto="ramo">Hacer otro ramo</button><span class="lectura" role="status"></span>
+<p class="enlaces"><a class="ir" href="https://danyvhz.github.io/BLOOM/">Ver web <span aria-hidden="true" class="flecha">→</span></a><a href="bloom.html">Ver caso</a><a href="https://github.com/DanyVhz/BLOOM">Código</a></p>
+</div>
+<a href="bloom.html" class="captura" aria-label="Ver caso · BLOOM"><img loading="lazy" src="./img/casos/bloom-portada.webp" alt="Portada de BLOOM con un ramo de calas burdeos"><img loading="lazy" src="./img/casos/bloom-atelier.webp" alt="Editor floral"></a>
 </section>
 </div>
-<section class="sobre" id="sobre"><h2>Sobre mí</h2><div><p class="corto">Sigo estudiando, y esta web es el sitio donde voy guardando lo que construyo.</p><p>Me interesa que una web se entienda usándola: que el objeto responda, que el movimiento explique algo y que cada proyecto tenga su propia cara. Diseño y desarrollo con ayuda de IA, y en cada proyecto cuento qué imágenes son generadas y qué queda por probar.</p><p>Trabajo con JavaScript, Three.js, WebGL, GSAP, Blender y Vite.</p></div></section>
-<section class="contacto" id="contacto"><h2>¿Quieres comentarme algo de un proyecto?</h2>
+<section id="caballete" class="taller">
+  <div><p class="meta">05 / Aplicación local · Node.js + SQLite</p>
+  <h2>Caballete</h2><p class="corto">Un taller de bicis con un solo puesto de trabajo. Cada reparación tiene un presupuesto, una cita y un siguiente paso.</p>
+  <p>El servidor calcula en céntimos y comprueba la disponibilidad al guardar. Si otra ventana ocupa el turno, la segunda reserva se rechaza.</p>
+  <p class="enlaces"><a class="ir" download href="./Caballete.zip">Descargar app ↓</a><a href="https://github.com/DanyVhz/DanyVhz/tree/main/portfolio/caballete">Código y pruebas <span aria-hidden="true" class="flecha">→</span></a></p>
+  <details><summary>Cómo ejecutarla</summary><p>Descomprime el ZIP. Con Node.js 24 o superior, abre ABRIR.cmd en Windows o ejecuta <code>node servidor.mjs</code> desde la carpeta Caballete. Abre <code>http://127.0.0.1:4800</code>.</p><p><code>node pruebas.mjs</code> · 11 pruebas con una base en memoria.</p></details></div>
+  <div class="orden solojs"><div class="ticket"><strong>Orden de taller</strong><b>№ 007</b></div>
+  <label>Reparación<select id="averia"><option value="0">Cambio de cámara</option><option value="1">Ajuste de frenos</option><option value="2">Revisión completa</option></select></label>
+  <div id="importe"></div>
+  <fieldset><legend>Turnos del lunes</legend><div class="horas"></div></fieldset>
+  <button class="ir" id="reservar">Asignar turno <span aria-hidden="true" class="flecha">→</span></button> <button class="reset" id="reinicia">Reiniciar</button>
+  <p role="status" id="turno"></p><small>Simulación en el navegador con datos ficticios. La app descargable guarda los trabajos en SQLite.</small></div></section>
+<section id="lab" class="lab solojs"><div><p class="meta">Playground / 01</p><h2>Tipo en onda</h2>
+  <p>Convierte una palabra en un cartel. Arrastra la onda para cambiar su recorrido.</p>
+  <label>Texto<input id="palabra" maxlength="14" value="MADRID" autocomplete="off"></label>
+  <label>Amplitud <input type="range" id="amplitud" value="48" min="0" max="90"></label>
+  <label>Fase <input type="range" id="fase" value="24" min="0" max="100"></label>
+  <div class="paletas"><button data-tinta="0" aria-pressed="true">Lima</button><button data-tinta="1" aria-pressed="false">Cobalto</button><button data-tinta="2" aria-pressed="false">Coral</button></div>
+  <button id="png" class="ir">Guardar cartel ↓ PNG</button></div>
+  <canvas width="1080" height="1080" id="cartel" role="img" aria-label="Cartel tipográfico"></canvas></section>
+<section class="sobre" id="sobre"><h2>Sobre mí</h2><div><p class="corto">Soy Daniel Navarro, desarrollador frontend de Bogotá. Vivo en Madrid y curso segundo de Desarrollo de Aplicaciones Web.</p><p>Me gusta empezar por un gesto. En las busetas de Bogotá buscabas tu destino en una tabla pintada. En la web de Heyner, escribes ese destino y ves cómo queda antes de pedirla.</p><p>Trabajo con JavaScript, Three.js y Canvas. También construyo aplicaciones con Node.js y SQLite. Uso IA como apoyo de diseño y programación y documento los recursos y las pruebas en cada caso.</p><a class="cv" href="./Daniel-Navarro-ES.pdf" download>Descargar CV <span>PDF ↓</span></a></div></section>
+<section class="contacto" id="contacto"><h2>¿Trabajamos juntos?</h2>
+<p class="invitacion">Para prácticas, puestos de frontend o una web para tu negocio, cuéntame qué tienes en mente.</p>
 <p class="correo"><a href="mailto:daniihz2812@gmail.com">daniihz2812<wbr>@gmail.com</a></p>
-<p class="redes"><button class="copiar solojs" type="button" data-copia="daniihz2812@gmail.com" data-hecho="Correo copiado">Copiar el correo</button><a href="https://github.com/DanyVhz">GitHub</a><a href="https://www.linkedin.com/in/daniel-navarro-8910b6346/">LinkedIn</a></p></section>
+<p class="redes"><button class="copiar solojs" type="button" data-copia="daniihz2812@gmail.com" data-hecho="Correo copiado">Copiar el correo</button><a href="https://github.com/DanyVhz">GitHub</a><a href="https://www.linkedin.com/in/daniel-navarro-8910b6346/">LinkedIn</a><a class="cv" href="./Daniel-Navarro-ES.pdf" download>Descargar CV <span>PDF ↓</span></a></p></section>
 </main>
 <script type="module" src="./js/app.js"></script>
 </body>

@@ -1,7 +1,7 @@
 # Daniel Navarro
 
 **I design and build interactive websites with a strong visual identity.**
-Art direction, 3D and motion for the web. I'm still a student, and this is where I keep what I build.
+Creative frontend developer from Bogotá, based in Madrid. I study Web Application Development and build interactive product sites and tools for everyday work.
 
 **[Open my portfolio](https://danyvhz.github.io/DanyVhz/en/)** · [En español](https://danyvhz.github.io/DanyVhz/)
 
@@ -29,6 +29,11 @@ A floral studio where you build a bouquet stem by stem and send it with a card. 
 </td>
 </tr>
 </table>
+
+### [Caballete](https://danyvhz.github.io/DanyVhz/en/#caballete)
+A bike workshop app that turns repair requests into quotes and appointments. Node.js, SQLite and 11 automated tests. [Source and local setup](https://github.com/DanyVhz/DanyVhz/tree/main/portfolio/caballete)
+
+[Type playground](https://danyvhz.github.io/DanyVhz/en/#lab) · [CV in English](https://danyvhz.github.io/DanyVhz/Daniel-Navarro-EN.pdf) · [CV en español](https://danyvhz.github.io/DanyVhz/Daniel-Navarro-ES.pdf)
 
 **Tools:** JavaScript, Three.js, WebGL, Canvas, GSAP, Blender, Vite. I work with AI-assisted development.
 
