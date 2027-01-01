@@ -34,6 +34,22 @@ export const ui = {
   piezas: { rotulo: ['Tabla de ruta de madera', 'Wooden route sign'], auriculares: ['Auriculares N1', 'N1 headphones'], lata: ['Lata de POP! Fizz', 'POP! Fizz can'], ramo: ['Ramo de BLOOM', 'BLOOM bouquet'] },
 };
 
+// Demos por sector. Viven en el repositorio demos-webs.
+export const DEMOS = 'https://danyvhz.github.io/demos-webs/';
+export const negocios = {
+  titulo: ['Webs para negocios', 'Sites for businesses'],
+  texto: ['Seis webs por sector con negocios inventados. En todas puedes pedir, reservar o encargar para ver cómo sería la tuya.', 'Six sites by sector, for made-up businesses. You can order or book in every one of them. They are in Spanish.'],
+  todas: ['Ver las seis juntas', 'See all six'],
+  lista: [
+    { id: 'quisquilla', nombre: 'Taberna Quisquilla', campo: '#1b3fae', tinta: '#ffffff', texto: ['Restaurante. Pides en el mantel y reservas mesa con la comanda.', 'Restaurant. Order on the tablecloth and book a table with your order.'] },
+    { id: 'pua', nombre: 'Barbería Púa', campo: '#0862c4', tinta: '#ffffff', texto: ['Barbería. La agenda es un peine y cada púa es una hora.', 'Barber shop. The calendar is a comb and each tooth is a time slot.'] },
+    { id: 'bisagra', nombre: 'Bisagra Fisioterapia', campo: '#ffd21f', tinta: '#201a10', texto: ['Clínica. Señalas dónde te molesta en un maniquí 3D.', 'Clinic. Point to where it hurts on a 3D mannequin.'] },
+    { id: 'grena', nombre: 'Panadería Greña', campo: '#f4b041', tinta: '#140c05', texto: ['Panadería. Encargas el pan según la hora a la que sale del horno.', 'Bakery. Order bread by the time it comes out of the oven.'] },
+    { id: 'remolino', nombre: 'Café Remolino', campo: '#17402f', tinta: '#f7ead2', texto: ['Cafetería. Pones la leche, remueves la taza y pides para recoger.', 'Café. Add milk, stir the cup and order to collect.'] },
+    { id: 'pepita', nombre: 'Pepita Cookies', campo: '#cdb8f7', tinta: '#3b1c12', texto: ['Pastelería. Llenas la caja de cookies y escribes la tapa.', 'Cookie shop. Fill the box and write the lid.'] },
+  ],
+};
+
 export const proyectos = [
   {
     id: 'heyner', obj: 'rotulo', nombre: 'Heyner Rutas', campo: '#143a6e', tinta: '#f8efd8', acento: '#f4b32e', sobre: '#1d1b1a',

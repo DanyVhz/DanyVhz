@@ -1,4 +1,4 @@
-import {empaquetar,cv,indice,captura,tipo,resumen,taller,laboratorio} from './bloques.mjs';
+import {empaquetar,cv,indice,captura,tipo,resumen,taller,negocios,laboratorio} from './bloques.mjs';
 // Genera ../docs: HTML en español e inglés, estilos, código y archivos estáticos.
 import { build } from 'esbuild';
 import fs from 'node:fs';
@@ -108,6 +108,7 @@ ${captura(p,l,base)}
 </section>`).join('\n')}
 </div>
 ${taller(l,base)}
+${negocios(l,base)}
 ${laboratorio(l)}
 <section class="sobre" id="sobre"><h2>${T(ui.sobre)}</h2><div>${ui.sobreTxt.map((x, i) => `<p${i ? '' : ' class="corto"'}>${T(x)}</p>`).join('')}${cv(l,base)}</div></section>
 ${contacto(l)}`,

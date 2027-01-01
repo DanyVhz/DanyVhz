@@ -1,6 +1,6 @@
 import {zipSync} from 'fflate';
 import fs from 'node:fs';
-import {proyectos} from './contenido.mjs';
+import {proyectos,negocios as N,DEMOS} from './contenido.mjs';
 
 export function empaquetar(dir) {
   // Lista cerrada. La base de datos del usuario nunca se incluye en el paquete.
@@ -43,7 +43,7 @@ export const resumen = (p,l) => {
   return `<section class="criterio"><h2>${q[l]}</h2><div><h3>${l?'Design decision':'Decisión'}</h3><p>${d[l]}</p></div><div><h3>${l?'Result':'Resultado'}</h3><p>${r[l]}</p></div></section>`;
 };
 export const cv = (l,base) => `<a class="cv" href="${base}Daniel-Navarro-${l?'EN':'ES'}.pdf" download>${l?'Download CV':'Descargar CV'} <span>PDF ↓</span></a>`;
-export const indice = l => `<nav id="proyectos" class="indice" aria-label="${l?'Project index':'Índice de proyectos'}">${[...proyectos,{id:'caballete',nombre:'Caballete'}].map((p,i)=>`<a href="#${p.id}"><small>0${i+1}</small>${p.nombre}<span>↓</span></a>`).join('')}</nav>`;
+export const indice = l => `<nav id="proyectos" class="indice" aria-label="${l?'Project index':'Índice de proyectos'}">${[...proyectos,{id:'caballete',nombre:'Caballete'},{id:'negocios',nombre:N.titulo[l]}].map((p,i)=>`<a href="#${p.id}"><small>0${i+1}</small>${p.nombre}<span>↓</span></a>`).join('')}</nav>`;
 export function captura(p,l,base) {
   const toma = (k,alt) => `<img loading="lazy" src="${base}img/casos/${k}.webp" alt="${alt}">`;
   const extra = {
@@ -54,6 +54,10 @@ export function captura(p,l,base) {
   }[p.id];
   return `<a href="${p.id}.html" class="captura" aria-label="${l?'Case study':'Ver caso'} · ${p.nombre}">${toma(p.portada[0],p.portada[3][l])}${toma(extra[0],extra[l+1])}</a>`;
 }
+export const negocios = (l,base) => `<section id="negocios" class="negocios" aria-labelledby="t-negocios">
+<div class="cab"><p class="meta">06 / ${l?'Demos and templates':'Demos y plantillas'} · Astro</p><h2 id="t-negocios">${N.titulo[l]}</h2><p class="corto">${N.texto[l]}</p><p class="enlaces"><a class="ir" href="${DEMOS}">${N.todas[l]} ↗</a><a href="https://github.com/DanyVhz/demos-webs">${l?'Code':'Código'}</a></p></div>
+<div class="rejilla">${N.lista.map(d=>`<a href="${DEMOS}${d.id}/" style="--campo:${d.campo};--tinta:${d.tinta}"><div><h3>${d.nombre}</h3><p>${d.texto[l]}</p></div><img src="${base}img/negocios/${d.id}.webp" width="960" height="504" alt="" loading="lazy"></a>`).join('')}</div>
+</section>`;
 export function taller(l,base){
   const t = (a,b) => l?b:a;
   return `<section id="caballete" class="taller">

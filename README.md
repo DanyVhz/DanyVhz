@@ -30,6 +30,9 @@ A floral studio where you build a bouquet stem by stem and send it with a card. 
 </tr>
 </table>
 
+### [Sites for businesses](https://danyvhz.github.io/demos-webs/)
+Six demos by sector: restaurant, barber shop, clinic, bakery, café and cookie shop. You can order or book in each one. They double as templates for client work. Made-up businesses, in Spanish. [Code](https://github.com/DanyVhz/demos-webs)
+
 ### [Caballete](https://danyvhz.github.io/DanyVhz/en/#caballete)
 A bike workshop app that turns repair requests into quotes and appointments. Node.js, SQLite and 11 automated tests. [Source and local setup](https://github.com/DanyVhz/DanyVhz/tree/main/portfolio/caballete)
 

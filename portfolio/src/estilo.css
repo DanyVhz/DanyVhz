@@ -124,13 +124,13 @@ h1 .pieza img{object-fit:contain}
 
 /* Portada y navegación */
 :root{--acento:#111;--sobre:#fff}
-.presenta,.indice,.taller,.lab,.criterio,.sobre,.contacto{position:relative;z-index:2}
+.presenta,.indice,.taller,.negocios,.lab,.criterio,.sobre,.contacto{position:relative;z-index:2}
 .presenta{display:flex;align-items:center;gap:24px;font-weight:580}
 .presenta p{margin-right:auto;line-height:1.4}
 .presenta p span{font-size:.92em;font-weight:440}
 .ir,.cv{display:inline-flex;align-items:center;justify-content:center;gap:16px;background:var(--acento);color:var(--sobre);border:0;font:inherit;font-weight:620;padding:14px 22px;cursor:pointer;text-decoration:none}
 .ir:focus-visible,.cv:focus-visible,.copiar:focus-visible{outline:3px solid var(--tinta,#111);outline-offset:4px}
-.indice{padding:0 var(--m) 36px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.indice{padding:0 var(--m) 36px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .indice a{display:grid;grid-template-columns:1fr auto;column-gap:5px;border-top:2px solid;padding-block:12px;font-size:clamp(16px,1.5vw,25px);font-weight:630;letter-spacing:-.04em;text-decoration:none;transition:color .2s}
 .indice small{grid-column:1/-1;font:500 13px monospace;margin-bottom:12px}
 .indice a:hover{color:#303fd7}
@@ -183,6 +183,21 @@ summary{cursor:pointer;font-weight:600;padding:18px 0}
 .reset{border:none;text-decoration:underline}
 .orden small{display:block;margin-top:12px;line-height:1.4}
 #turno:not(:empty){font-weight:600;margin-top:12px}
+/* Demos por sector: cada una con su color, como los proyectos */
+.negocios{background:#fff;--acento:#000;--sobre:#fff}
+.negocios .cab{padding:clamp(56px,8vw,130px) var(--m) clamp(36px,4vw,64px);display:grid;grid-template-columns:1.15fr 1fr;gap:24px 7vw;align-items:end}
+.negocios .meta{grid-column:1/-1}
+.negocios h2{grid-row:2/4;font-size:min(9vw,154px);font-weight:700;font-stretch:82%;line-height:.94;letter-spacing:-.055em;text-wrap:balance}
+.negocios .enlaces{margin:0}
+.negocios .rejilla{display:grid;grid-template-columns:repeat(3,1fr)}
+.negocios .rejilla a{display:grid;grid-template-rows:auto 1fr;gap:26px;background:var(--campo);color:var(--tinta);padding:clamp(22px,2.4vw,42px) clamp(20px,2.4vw,42px) 0;text-decoration:none;overflow:hidden}
+.negocios h3{margin:0 0 8px;font-size:clamp(1.45rem,2.1vw,2.4rem);font-weight:680;font-stretch:88%;letter-spacing:-.035em;line-height:1.02}
+.negocios .rejilla img{width:100%;align-self:end;border-radius:8px 8px 0 0;transform:translateY(9%);transition:transform .5s var(--sale)}
+.negocios .rejilla a:hover img,.negocios .rejilla a:focus-visible img{transform:none}
+.negocios .rejilla a:focus-visible{outline-offset:-7px}
+@media (max-width:980px){.negocios .rejilla{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.negocios .cab,.negocios .rejilla{grid-template-columns:minmax(0,1fr)}.negocios h2{grid-row:auto;font-size:15vw}}
+@media (prefers-reduced-motion:reduce){.negocios .rejilla img{transition:none;transform:none}}
 .lab{background:#19191b;color:white;--acento:#d7fc32;--sobre:#101010;--tinta:#d7fc32}
 .lab>div{max-width:580px}
 .lab canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
