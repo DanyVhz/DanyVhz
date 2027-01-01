@@ -146,7 +146,7 @@ h1 .pieza img{object-fit:contain}
 .obras .heyner .captura{padding-right:12%;padding-bottom:9%}
 .obras .heyner .captura img+img{display:block;width:46%;position:absolute;right:0;bottom:0;box-shadow:0 10px 24px #0004}
 .obras .nocturne .captura img:first-child{display:none}
-.obras .nocturne .captura img+img{display:block}
+.obras .nocturne .captura img+img{display:block;aspect-ratio:1440/698}
 .obras .pop .captura{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .obras .pop .captura img+img{display:block}
 .obras .bloom .captura img:first-child{display:none}
@@ -161,7 +161,7 @@ h1 .pieza img{object-fit:contain}
 .sobre .cv{margin-top:26px}
 .cv span{font-size:.77em}
 .contacto{--acento:#fff;--sobre:#000;--tinta:#fff}
-.contacto .cv{background:none;padding:10px 0;text-decoration:underline}
+.contacto .cv{background:none;color:inherit;padding:10px 0;text-decoration:underline}
 .invitacion{margin-top:14px;max-width:45em}
 .criterio{padding:clamp(38px,6vw,104px) var(--m);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4vw;background:#fff}
 .criterio h2{font-size:clamp(29px,3.2vw,58px);letter-spacing:-.045em;line-height:1.05;text-wrap:balance}
@@ -205,6 +205,9 @@ summary{cursor:pointer;font-weight:600;padding:18px 0}
   .linea:nth-child(2){padding-left:0}
   .linea:nth-child(4){padding-left:10vw}
   .linea .pieza{height:1.17em}
+  .linea .p-auriculares{margin-left:.1em}
+  .linea .p-ramo{margin-left:.2em}
+  html[lang=en] .hero h1{font-size:12.8vw}
   .presenta{gap:14px 22px;flex-wrap:wrap;font-size:16px}
   .presenta p{flex-basis:100%}
   .indice{grid-template-columns:1fr;gap:0}

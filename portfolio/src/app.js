@@ -110,11 +110,12 @@ if (document.readyState === 'complete') luego(tresD); else addEventListener('loa
 import {demo,tipo} from './experimentos.js';
 if(document.getElementById('averia')) demo();
 if(document.getElementById('cartel')) tipo();
+// Arrastrar un objeto no navega. Mantenerlo pulsado sí, salvo en la lata 3D, donde es el gesto de cargar presión.
 for (const a of $$('.hero a.pieza')) {
   let x=0, y=0, inicio=0;
   a.addEventListener('pointerdown', e=>{x=e.clientX;y=e.clientY;inicio=e.timeStamp;});
   a.addEventListener('click', e=>{
-    if (e.detail && (Math.hypot(e.clientX-x,e.clientY-y)>6 || e.timeStamp-inicio>240)) {
+    if (e.detail && (Math.hypot(e.clientX-x,e.clientY-y)>6 || (!calma && a.matches('.p-lata.en3d') && e.timeStamp-inicio>700))) {
       e.preventDefault(); e.stopPropagation();
     }
   });

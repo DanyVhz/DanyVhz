@@ -21,6 +21,7 @@ const ruta = (l, p) => (l ? 'en/' : '') + (p === 'index' ? (VISTA ? 'index.html'
 function pagina({ l, p, titulo, desc, cuerpo, og, color, clase = '', ld }) {
   const T = (x) => x[l], base = l ? '../' : './';
   const url = SITIO + ruta(l, p), otra = (l ? '../' : 'en/') + (p === 'index' ? (VISTA ? 'index.html' : '') : p + '.html') || './';
+  const idioma = p === '404' ? SITIO + 'en/' : otra; // la 404 solo existe en español
   const casa = p === 'index' ? '' : VISTA ? 'index.html' : './';
   const html = `<!doctype html>
 <html lang="${LANG[l]}" class="sinjs">
@@ -51,7 +52,7 @@ ${p === 'index' ? '' : `<a class="yo" href="${casa}">Daniel Navarro</a>`}
 <a class="solojs" href="${casa}#lab">Lab</a>
 <a href="${casa}#sobre">${T(ui.sobre)}</a>
 <a href="${p === 'index' ? '' : casa}#contacto">${T(ui.contacto)}</a>
-<a class="idioma" lang="${LANG[1 - l]}" hreflang="${LANG[1 - l]}" href="${otra}">${T(ui.otro)}</a>
+<a class="idioma" lang="${LANG[1 - l]}" hreflang="${LANG[1 - l]}" href="${idioma}">${T(ui.otro)}</a>
 </nav></header>
 <main id="contenido">
 ${cuerpo}
